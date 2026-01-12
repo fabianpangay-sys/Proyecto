@@ -1,0 +1,276 @@
+/* ===============================
+   VARIABLES (Accesibilidad)
+================================ */
+:root {
+  --bg-dark: radial-gradient(circle at top left, #17203a, #071026, #020612);
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+
+  --text-main: #f5f7fb;
+  --text-dark: #17203a;
+
+  --primary: #76a8ff;
+  --primary-dark: #6b86ff;
+
+  --danger: #ff5959;
+  --danger-dark: #ff0000;
+
+  --accent: #ff7aa1;
+
+  --radius: 18px;
+  --shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* ===============================
+   RESET + BASE
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===============================
+   CONTENEDORES
+================================ */
+.container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius);
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+}
+
+/* ===============================
+   TÍTULOS
+================================ */
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: var(--primary);
+  text-align: center;
+  text-shadow: 0 0 12px rgba(118,168,255,.5);
+}
+
+/* ===============================
+   ENLACES / BOTONES
+================================ */
+a,
+button {
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a {
+  background: var(--primary);
+  color: white;
+}
+
+a:hover,
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.4);
+}
+
+/* Estados accesibles */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid #ffd966;
+  outline-offset: 3px;
+}
+
+/* Botón peligro */
+button[type="submit"],
+.btn-danger {
+  background: var(--danger);
+}
+
+button[type="submit"]:hover {
+  background: var(--danger-dark);
+}
+
+/* ===============================
+   FORMULARIOS
+================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #cfd8ff;
+}
+
+/* ===============================
+   TABLAS
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th {
+  background: #17203a;
+  color: white;
+  padding: 14px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tr:nth-child(even) {
+  background: rgba(255,255,255,0.04);
+}
+
+/* ===============================
+   MENÚ PRINCIPAL
+================================ */
+.menu {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 40px 0;
+}
+
+.menu a {
+  padding: 20px 50px;
+  font-size: 1.3rem;
+  border-radius: 25px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+  }
+
+  .menu a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===============================
+   RESPONSIVE FUNCIONAL (ABP)
+================================ */
+
+/* Tablets y móviles */
+@media (max-width: 768px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  /* BOTONES GRANDES (dedo) */
+  a,
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  /* FORMULARIOS MÓVIL */
+  form {
+    gap: 14px;
+  }
+
+  input,
+  textarea {
+    font-size: 1rem;
+    padding: 14px;
+  }
+
+  /* MENÚ PRINCIPAL */
+  .menu {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* TABLAS → TARJETAS */
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 15px;
+    border-radius: 12px;
+    padding: 15px;
+  }
+
+  td {
+    border: none;
+    padding: 8px 0;
+    font-size: 0.95rem;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #a3c9ff;
+    display: block;
+  }
+}

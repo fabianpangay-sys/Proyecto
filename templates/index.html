@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Principal</title>
+<style>
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1f2a44, #10141f);
+    color: #f5f7fb;
+    transition: all 0.3s ease;
+    padding-top: 60px; /* espacio para la barra de accesibilidad */
+}
+
+/* Barra de accesibilidad */
+.accessibility-bar {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.accessibility-bar button {
+    background: #4b6cb7;
+    border: none;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.accessibility-bar button:hover {
+    background: #6b86ff;
+    transform: scale(1.1);
+}
+
+/* Contenedor principal */
+.container {
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 900px;
+    width: 90%;
+}
+
+/* Título */
+h1 {
+    font-size: 3rem;
+    margin-bottom: 60px;
+    color: #a0c4ff;
+    text-shadow: 0 0 12px rgba(160,196,255,0.5);
+    letter-spacing: 1px;
+}
+
+/* Menú centrado */
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Botones */
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 60px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #f5f7fb;
+    background: linear-gradient(145deg, #3b4c66, #1f2a44);
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.35),
+        inset 0 0 15px rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    width: 100%;
+    max-width: 350px;
+}
+
+.menu a img {
+    width: 32px;
+    height: 32px;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 0.5s;
+}
+
+.menu a:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.menu a:hover {
+    transform: translateY(-6px) scale(1.08);
+    background: linear-gradient(145deg, #6b86ff, #4b6cb7);
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.5),
+        inset 0 0 25px rgba(255,255,255,0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu a {
+        padding: 20px 40px;
+        font-size: 1.3rem;
+    }
+    .menu a img {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu {
+        gap: 20px;
+    }
+    .menu a {
+        padding: 16px 25px;
+        font-size: 1.1rem;
+    }
+    .menu a img {
+        width: 20px;
+        height: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Barra de accesibilidad -->
+<div class="accessibility-bar">
+    <button onclick="document.body.style.fontSize='18px'">A+</button>
+    <button onclick="document.body.style.fontSize='16px'">A-</button>
+    <button onclick="document.body.style.filter='contrast(120%)'">Alto Contraste</button>
+    <button onclick="document.body.style.filter='contrast(100%)'">Normal</button>
+</div>
+
+<!-- Contenedor principal -->
+<div class="container">
+    <h1>Menú Principal</h1>
+    <div class="menu">
+        <a href="{% url 'invetario:lista_equipos' %}">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/box.png" alt="Inventario">
+            Inventario
+        </a>
+        <a href="{% url 'calificaciones:index' %}">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/book.png" alt="Calificaciones">
+            Calificaciones
+        </a>
+        <a href="{% url 'accesibilidad:index' %}">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/puzzle.png" alt="Accesibilidad">
+            Accesibilidad
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

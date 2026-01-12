@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #17203a;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            color: #17203a;
+        }
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .menu a {
+            display: inline-block;
+            padding: 20px 40px;
+            background: #ff7aa1;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .menu a:hover {
+            background: #ff98b3;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #76a8ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .back:hover {
+            background: #6b86ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Menú de Inventario</h1>
+    <div class="menu">
+        <a href="{% url 'invetario:producto_listar' %}">Productos</a>
+        <a href="{% url 'invetario:categoria_listar' %}">Categorías</a>
+        <a href="{% url 'invetario:proveedor_listar' %}">Proveedores</a>
+        <a href="{% url 'invetario:entrada_listar' %}">Entradas</a>
+        <a href="{% url 'invetario:salida_listar' %}">Salidas</a>
+    </div>
+    <a href="{% url 'index' %}" class="back">Volver al menú principal</a>
+</body>
+</html>
